@@ -9,11 +9,14 @@ import os
 
 LINE = "Fix release job dying after everyone left"
 
-OUT_PATH = "/output/entry.txt"
+# The harness hands the entry /output; allow an override for local runs.
+OUT_PATH = os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt")
 
 
 def main():
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    if not 1 <= len(LINE) <= 100 or not LINE.strip():
+        raise SystemExit("entry line must be 1-100 non-blank characters")
+    os.makedirs(os.path.dirname(OUT_PATH) or ".", exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
     try:
